@@ -30800,5 +30800,28 @@
       "All-Star",
       "HOF"
     ]
+  },
+  {
+    "gridNumber": 1337,
+    "id": "2026-11-29",
+    "url": "https://www.sports-reference.com/immaculate-grid/grid-1337",
+    "rows": [
+      "Blue Jays",
+      "Mariners",
+      "30+ SB"
+    ],
+    "cols": [
+      "Yankees",
+      "Rays",
+      "100+ RBI"
+    ],
+    "all": [
+      "Blue Jays",
+      "Mariners",
+      "30+ SB",
+      "Yankees",
+      "Rays",
+      "100+ RBI"
+    ]
   }
 ]
