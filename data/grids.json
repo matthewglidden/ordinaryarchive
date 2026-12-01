@@ -30823,5 +30823,51 @@
       "Rays",
       "100+ RBI"
     ]
+  },
+  {
+    "gridNumber": 1338,
+    "id": "2026-11-30",
+    "url": "https://www.sports-reference.com/immaculate-grid/grid-1338",
+    "rows": [
+      "Astros",
+      "White Sox",
+      ".300+ Season"
+    ],
+    "cols": [
+      "Braves",
+      "Orioles",
+      "C"
+    ],
+    "all": [
+      "Astros",
+      "White Sox",
+      ".300+ Season",
+      "Braves",
+      "Orioles",
+      "C"
+    ]
+  },
+  {
+    "gridNumber": 1339,
+    "id": "2026-12-01",
+    "url": "https://www.sports-reference.com/immaculate-grid/grid-1339",
+    "rows": [
+      "Mets",
+      "Guardians",
+      "RF"
+    ],
+    "cols": [
+      "Athletics",
+      "Red Sox",
+      "Born 🌍 (Non-USA)"
+    ],
+    "all": [
+      "Mets",
+      "Guardians",
+      "RF",
+      "Athletics",
+      "Red Sox",
+      "Born 🌍 (Non-USA)"
+    ]
   }
 ]
