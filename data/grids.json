@@ -30869,5 +30869,28 @@
       "Red Sox",
       "Born 🌍 (Non-USA)"
     ]
+  },
+  {
+    "gridNumber": 1340,
+    "id": "2026-12-02",
+    "url": "https://www.sports-reference.com/immaculate-grid/grid-1340",
+    "rows": [
+      "Rangers",
+      "Tigers",
+      "Twins"
+    ],
+    "cols": [
+      "Cardinals",
+      "Padres",
+      "2K+ K"
+    ],
+    "all": [
+      "Rangers",
+      "Tigers",
+      "Twins",
+      "Cardinals",
+      "Padres",
+      "2K+ K"
+    ]
   }
 ]
