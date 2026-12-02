@@ -7,6 +7,7 @@ import {
   canonicalGridLabel,
   extractGridIngestionFromHtml,
 } from "../lib/gridIngestion.js";
+import { getBlueskyGrid } from "../lib/blueskyGridSource.mjs";
 
 const DEFAULT_GRID_BASE =
   "https://www.sports-reference.com/immaculate-grid/grid-";
@@ -650,50 +651,63 @@ const main = async () => {
       let html = null;
       let staticFailureSummary = null;
       try {
-        ({ meta, html } = await extractWithFetchVariants(
-          gridUrl,
-          String(index),
-          args.wayback
-        ));
+        const archiveLabels = [...new Set(existing.flatMap((grid) => [
+          ...(grid.rows || []),
+          ...(grid.cols || []),
+        ]))];
+        meta = await getBlueskyGrid({ gridNumber: index, archiveLabels });
+        console.log(`Bluesky source succeeded for grid #${index} using ${meta.source}.`);
       } catch (error) {
-        staticFailureSummary = error && error.summary ? error.summary : null;
-        if (error && error.code === "GRID_SOURCE_CHALLENGE_BLOCKED") {
-          if (staticFailureSummary) {
-            await writeBlockedFetchDebugFile(
-              String(index),
-              staticFailureSummary
-            );
-          }
-          throw error;
-        }
-        if (error && error.code === "GRID_EXTRACTION_FAILED") {
-          console.error(
-            `Static ingestion failed for grid #${index}; trying Playwright fallback.`
-          );
-          const playwrightResult = await extractWithPlaywrightFallback(
-            buildUrl(gridUrl, args.wayback),
-            String(index)
-          );
-          if (playwrightResult.meta) {
-            meta = playwrightResult.meta;
-            html = playwrightResult.html || null;
-            console.log(
-              `Playwright fallback succeeded for grid #${index} using ${playwrightResult.summary.strategy}.`
-            );
-          } else {
-            const error = new Error(
-              `Playwright fallback failed for grid #${index}.`
-            );
-            error.code = "GRID_EXTRACTION_FAILED";
-            error.summary = {
-              requestedGridId: String(index),
-              static: staticFailureSummary,
-              playwright: playwrightResult.summary,
-            };
+        console.error(`Bluesky source unavailable for grid #${index}: ${error.message}`);
+      }
+
+      if (!meta) {
+        try {
+          ({ meta, html } = await extractWithFetchVariants(
+            gridUrl,
+            String(index),
+            args.wayback
+          ));
+        } catch (error) {
+          staticFailureSummary = error && error.summary ? error.summary : null;
+          if (error && error.code === "GRID_SOURCE_CHALLENGE_BLOCKED") {
+            if (staticFailureSummary) {
+              await writeBlockedFetchDebugFile(
+                String(index),
+                staticFailureSummary
+              );
+            }
             throw error;
           }
-        } else {
-          throw error;
+          if (error && error.code === "GRID_EXTRACTION_FAILED") {
+            console.error(
+              `Static ingestion failed for grid #${index}; trying Playwright fallback.`
+            );
+            const playwrightResult = await extractWithPlaywrightFallback(
+              buildUrl(gridUrl, args.wayback),
+              String(index),
+            );
+            if (playwrightResult.meta) {
+              meta = playwrightResult.meta;
+              html = playwrightResult.html || null;
+              console.log(
+                `Playwright fallback succeeded for grid #${index} using ${playwrightResult.summary.strategy}.`
+              );
+            } else {
+              const error = new Error(
+                `Playwright fallback failed for grid #${index}.`
+              );
+              error.code = "GRID_EXTRACTION_FAILED";
+              error.summary = {
+                requestedGridId: String(index),
+                static: staticFailureSummary,
+                playwright: playwrightResult.summary,
+              };
+              throw error;
+            }
+          } else {
+            throw error;
+          }
         }
       }
       if (meta.extractedGridId !== String(index)) {
