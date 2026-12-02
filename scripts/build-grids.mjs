@@ -14,6 +14,8 @@ const USER_AGENT =
   "OrdinaryArchiveBot/1.0 (+https://ordinaryarchive.com; contact: ordinaryarchive@users.noreply.github.com)";
 const DATE_RE = /\b(\d{4}-\d{2}-\d{2})\b/;
 const DATE_ID_RE = /^\d{4}-\d{2}-\d{2}$/;
+const CLOUDFLARE_CHALLENGE_RE =
+  /(?:just a moment|performing security verification|challenges\.cloudflare\.com|cf-chl-|cloudflare ray id)/i;
 const DEFAULT_FETCH_HEADERS = {
   "User-Agent": USER_AGENT,
   Accept: "text/html",
@@ -214,7 +216,26 @@ const fetchHtml = async (url, headers = DEFAULT_FETCH_HEADERS) => {
   const response = await fetch(url, { headers });
   if (response.status === 404) return { html: null, status: 404 };
   if (!response.ok) {
-    throw new Error(`Failed to fetch ${url} (${response.status})`);
+    const html = await response.text().catch(() => "");
+    const challengeHeader = response.headers.get("cf-mitigated");
+    if (
+      response.status === 403 &&
+      (challengeHeader === "challenge" || CLOUDFLARE_CHALLENGE_RE.test(html))
+    ) {
+      const error = new Error(
+        `Sports Reference returned a Cloudflare verification challenge (${response.status}); automated ingestion stopped.`
+      );
+      error.code = "GRID_SOURCE_CHALLENGE_BLOCKED";
+      error.status = response.status;
+      error.url = response.url || url;
+      error.challengeHeader = challengeHeader || null;
+      throw error;
+    }
+    const error = new Error(
+      `Failed to fetch ${response.url || url} (${response.status})`
+    );
+    error.status = response.status;
+    throw error;
   }
   const html = await response.text();
   return { html, status: response.status };
@@ -295,9 +316,19 @@ const extractWithFetchVariants = async (gridUrl, requestedGridId, wayback = null
     } catch (error) {
       attempts.push({
         variant: variant.name,
-        status: null,
+        status: error.status ?? null,
         outcome: error.code || "FETCH_ERROR",
       });
+      if (error.code === "GRID_SOURCE_CHALLENGE_BLOCKED") {
+        error.summary = {
+          requestedGridId,
+          attempts,
+          sourceStatus: error.status,
+          sourceUrl: error.url,
+          challengeDetected: true,
+        };
+        throw error;
+      }
     }
   }
 
@@ -310,6 +341,20 @@ const extractWithFetchVariants = async (gridUrl, requestedGridId, wayback = null
     attempts,
   };
   throw error;
+};
+
+const writeBlockedFetchDebugFile = async (requestedGridId, summary) => {
+  const debugDir = path.join(repoRoot, "tmp", "grid-debug");
+  const filePath = path.join(
+    debugDir,
+    `grid-${requestedGridId}-fetch-debug.json`
+  );
+  await fs.mkdir(debugDir, { recursive: true });
+  await fs.writeFile(
+    filePath,
+    `${JSON.stringify(summary, null, 2)}\n`,
+    "utf8"
+  );
 };
 
 const extractWithPlaywrightFallback = async (gridUrl, requestedGridId) => {
@@ -612,6 +657,15 @@ const main = async () => {
         ));
       } catch (error) {
         staticFailureSummary = error && error.summary ? error.summary : null;
+        if (error && error.code === "GRID_SOURCE_CHALLENGE_BLOCKED") {
+          if (staticFailureSummary) {
+            await writeBlockedFetchDebugFile(
+              String(index),
+              staticFailureSummary
+            );
+          }
+          throw error;
+        }
         if (error && error.code === "GRID_EXTRACTION_FAILED") {
           console.error(
             `Static ingestion failed for grid #${index}; trying Playwright fallback.`
