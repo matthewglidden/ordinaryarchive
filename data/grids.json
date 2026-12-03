@@ -30892,5 +30892,28 @@
       "Padres",
       "2K+ K"
     ]
+  },
+  {
+    "gridNumber": 1341,
+    "id": "2026-12-03",
+    "url": "https://www.sports-reference.com/immaculate-grid/grid-1341",
+    "rows": [
+      "Giants",
+      "Angels",
+      "D'backs"
+    ],
+    "cols": [
+      "Royals",
+      "Yankees",
+      "200+ K"
+    ],
+    "all": [
+      "Giants",
+      "Angels",
+      "D'backs",
+      "Royals",
+      "Yankees",
+      "200+ K"
+    ]
   }
 ]
