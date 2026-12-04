@@ -30915,5 +30915,28 @@
       "Yankees",
       "200+ K"
     ]
+  },
+  {
+    "gridNumber": 1342,
+    "id": "2026-12-04",
+    "url": "https://www.sports-reference.com/immaculate-grid/grid-1342",
+    "rows": [
+      "Nationals",
+      "Cubs",
+      "LF"
+    ],
+    "cols": [
+      "Pirates",
+      "Phillies",
+      "300+ HR"
+    ],
+    "all": [
+      "Nationals",
+      "Cubs",
+      "LF",
+      "Pirates",
+      "Phillies",
+      "300+ HR"
+    ]
   }
 ]
