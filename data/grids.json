@@ -30938,5 +30938,28 @@
       "Phillies",
       "300+ HR"
     ]
+  },
+  {
+    "gridNumber": 1343,
+    "id": "2026-12-05",
+    "url": "https://www.sports-reference.com/immaculate-grid/grid-1343",
+    "rows": [
+      "200+ H",
+      "30+ HR",
+      "100+ R"
+    ],
+    "cols": [
+      "1B",
+      "2B",
+      "3B"
+    ],
+    "all": [
+      "200+ H",
+      "30+ HR",
+      "100+ R",
+      "1B",
+      "2B",
+      "3B"
+    ]
   }
 ]
