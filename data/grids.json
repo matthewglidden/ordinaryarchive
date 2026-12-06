@@ -30961,5 +30961,28 @@
       "2B",
       "3B"
     ]
+  },
+  {
+    "gridNumber": 1344,
+    "id": "2026-12-06",
+    "url": "https://www.sports-reference.com/immaculate-grid/grid-1344",
+    "rows": [
+      "Dodgers",
+      "Brewers",
+      "Gold Glove"
+    ],
+    "cols": [
+      "Twins",
+      "Mariners",
+      "10+ W"
+    ],
+    "all": [
+      "Dodgers",
+      "Brewers",
+      "Gold Glove",
+      "Twins",
+      "Mariners",
+      "10+ W"
+    ]
   }
 ]
