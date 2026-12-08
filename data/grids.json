@@ -30984,5 +30984,28 @@
       "Mariners",
       "10+ W"
     ]
+  },
+  {
+    "gridNumber": 1345,
+    "id": "2026-12-07",
+    "url": "https://www.sports-reference.com/immaculate-grid/grid-1345",
+    "rows": [
+      "Reds",
+      "Tigers",
+      "SS"
+    ],
+    "cols": [
+      "Orioles",
+      "Guardians",
+      "All-Star"
+    ],
+    "all": [
+      "Reds",
+      "Tigers",
+      "SS",
+      "Orioles",
+      "Guardians",
+      "All-Star"
+    ]
   }
 ]
