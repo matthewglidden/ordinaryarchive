@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  imageFromPost,
   normalizeBlueskyOcrText,
   parseBlueskyAltText,
 } from "../lib/blueskyGridSource.mjs";
@@ -61,6 +62,44 @@ test("normalizes the verbose pitching label read from grid #1340", () => {
   );
 });
 
+test("normalizes the expanded shortstop category in Bluesky grid images", () => {
+  assert.equal(
+    normalizeBlueskyOcrText("PLAYED\nSHORTSTOP\nMIN. 1 GAME", new Set(["SS"])),
+    "SS"
+  );
+});
+
 test("does not turn arbitrary OCR into a short category label", () => {
   assert.equal(normalizeBlueskyOcrText("PITCHING", new Set(["P"])), null);
+});
+
+test("reads the fullsize URL from Bluesky feed embed views", () => {
+  const did = "did:plc:f2nw3qgxkz7xeyvjvj7hsikg";
+  assert.deepEqual(
+    imageFromPost({
+      embed: {
+        images: [
+          {
+            fullsize: `https://cdn.bsky.app/img/feed_fullsize/plain/${did}/bafkreitest`,
+            alt: "",
+          },
+        ],
+      },
+    }),
+    {
+      url: `https://cdn.bsky.app/img/feed_fullsize/plain/${did}/bafkreitest`,
+      alt: "",
+    }
+  );
+});
+
+test("rejects image URLs outside the official Bluesky CDN", () => {
+  assert.equal(
+    imageFromPost({
+      embed: {
+        images: [{ fullsize: "https://example.com/grid.png", alt: "" }],
+      },
+    }),
+    null
+  );
 });

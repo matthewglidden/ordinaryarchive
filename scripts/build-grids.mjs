@@ -110,6 +110,17 @@ export const getLatestExistingGridNumber = (grids) => {
   return Math.max(...values);
 };
 
+export const getCurrentGridDateId = (date = new Date()) => {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(date);
+  const value = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+  return `${value.year}-${value.month}-${value.day}`;
+};
+
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const parseArgs = (argv) => {
@@ -516,6 +527,40 @@ export const canonicalizeGridLabelsForWrite = (meta) => ({
   cols: meta.cols.map((label) => canonicalGridLabel(label)),
 });
 
+export const isStaleGridExtractionError = (error) => {
+  const requestedGridNumber = Number(error?.summary?.requestedGridId);
+  const attempts = error?.summary?.attempts;
+  if (
+    error?.code !== "GRID_EXTRACTION_FAILED" ||
+    !Number.isFinite(requestedGridNumber) ||
+    !Array.isArray(attempts) ||
+    attempts.length === 0
+  ) {
+    return false;
+  }
+
+  return attempts.every((attempt) => {
+    const failures = attempt.summary?.failures;
+    return (
+      Array.isArray(failures) &&
+      failures.length > 0 &&
+      failures.every((failure) => {
+        const candidate = failure.candidate;
+        const gridNumber = Number(
+          candidate?.gridNum ??
+            candidate?.extractedGridId ??
+            candidate?.displayGridId
+        );
+        return (
+          failure.code === "STALE_GRID_RESPONSE" &&
+          Number.isFinite(gridNumber) &&
+          gridNumber < requestedGridNumber
+        );
+      })
+    );
+  });
+};
+
 const buildGridUrl = (base, suffix, index) => `${base}${index}${suffix}`;
 
 const isUsThanksgiving = (id) => {
@@ -606,7 +651,7 @@ const main = async () => {
   const outPath = args.out
     ? path.resolve(process.cwd(), args.out)
     : path.join(repoRoot, "data", "grids.json");
-  const today = new Date().toISOString().slice(0, 10);
+  const today = getCurrentGridDateId();
 
   console.log("Scanning grid sequence...");
 
@@ -678,6 +723,12 @@ const main = async () => {
               );
             }
             throw error;
+          }
+          if (args.incremental && isStaleGridExtractionError(error)) {
+            console.log(
+              `Source still serves an older grid for #${index}; stopping the incremental scan.`
+            );
+            break;
           }
           if (error && error.code === "GRID_EXTRACTION_FAILED") {
             console.error(

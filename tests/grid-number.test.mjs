@@ -4,8 +4,10 @@ import { fileURLToPath } from "node:url";
 import test from "node:test";
 import {
   getExistingGridNumber,
+  getCurrentGridDateId,
   getLatestExistingGridNumber,
   inferGridDateFromNeighbors,
+  isStaleGridExtractionError,
   resolveGridDateId,
 } from "../scripts/build-grids.mjs";
 
@@ -30,6 +32,73 @@ test("supports the new extraction result shapes", () => {
       url: "https://www.sports-reference.com/immaculate-grid/grid-1120",
     }),
     1120
+  );
+});
+
+test("uses the Eastern calendar date for daily grid cutoffs", () => {
+  assert.equal(
+    getCurrentGridDateId(new Date("2026-12-08T03:14:00.000Z")),
+    "2026-12-07"
+  );
+  assert.equal(
+    getCurrentGridDateId(new Date("2026-12-08T17:00:00.000Z")),
+    "2026-12-08"
+  );
+});
+
+test("treats repeated older grid payloads as an incremental crawl endpoint", () => {
+  assert.equal(
+    isStaleGridExtractionError({
+      code: "GRID_EXTRACTION_FAILED",
+      summary: {
+        requestedGridId: "1346",
+        attempts: [
+          {
+            summary: {
+              failures: [
+                {
+                  code: "STALE_GRID_RESPONSE",
+                  candidate: { gridNum: 1345 },
+                },
+              ],
+            },
+          },
+          {
+            summary: {
+              failures: [
+                {
+                  code: "STALE_GRID_RESPONSE",
+                  candidate: { gridNum: 1345 },
+                },
+              ],
+            },
+          },
+        ],
+      },
+    }),
+    true
+  );
+
+  assert.equal(
+    isStaleGridExtractionError({
+      code: "GRID_EXTRACTION_FAILED",
+      summary: {
+        requestedGridId: "1346",
+        attempts: [
+          {
+            summary: {
+              failures: [
+                {
+                  code: "GRID_LABELS_INCOMPLETE",
+                  candidate: { gridNum: 1345 },
+                },
+              ],
+            },
+          },
+        ],
+      },
+    }),
+    false
   );
 });
 
