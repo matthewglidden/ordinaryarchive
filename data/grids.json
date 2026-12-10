@@ -31030,5 +31030,28 @@
       "Red Sox",
       "10+ HR"
     ]
+  },
+  {
+    "gridNumber": 1347,
+    "id": "2026-12-09",
+    "url": "https://www.sports-reference.com/immaculate-grid/grid-1347",
+    "rows": [
+      "Blue Jays",
+      "Pirates",
+      "100+ RBI"
+    ],
+    "cols": [
+      "White Sox",
+      "Rangers",
+      "C"
+    ],
+    "all": [
+      "Blue Jays",
+      "Pirates",
+      "100+ RBI",
+      "White Sox",
+      "Rangers",
+      "C"
+    ]
   }
 ]
