@@ -31053,5 +31053,28 @@
       "Rangers",
       "C"
     ]
+  },
+  {
+    "gridNumber": 1348,
+    "id": "2026-12-10",
+    "url": "https://www.sports-reference.com/immaculate-grid/grid-1348",
+    "rows": [
+      "Astros",
+      "Twins",
+      "Cardinals"
+    ],
+    "cols": [
+      "Phillies",
+      "6+ WAR",
+      "200+ W"
+    ],
+    "all": [
+      "Astros",
+      "Twins",
+      "Cardinals",
+      "Phillies",
+      "6+ WAR",
+      "200+ W"
+    ]
   }
 ]
