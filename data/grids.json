@@ -31076,5 +31076,28 @@
       "6+ WAR",
       "200+ W"
     ]
+  },
+  {
+    "gridNumber": 1349,
+    "id": "2026-12-11",
+    "url": "https://www.sports-reference.com/immaculate-grid/grid-1349",
+    "rows": [
+      "Mets",
+      "Royals",
+      "HOF"
+    ],
+    "cols": [
+      "Yankees",
+      "Guardians",
+      "≤3 ERA Season"
+    ],
+    "all": [
+      "Mets",
+      "Royals",
+      "HOF",
+      "Yankees",
+      "Guardians",
+      "≤3 ERA Season"
+    ]
   }
 ]
