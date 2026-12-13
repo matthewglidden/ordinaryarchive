@@ -31099,5 +31099,28 @@
       "Guardians",
       "≤3 ERA Season"
     ]
+  },
+  {
+    "gridNumber": 1350,
+    "id": "2026-12-12",
+    "url": "https://www.sports-reference.com/immaculate-grid/grid-1350",
+    "rows": [
+      "MVP",
+      "200+ K",
+      "1st round"
+    ],
+    "cols": [
+      "40+ WAR",
+      "Cy Young",
+      "No-Hitter"
+    ],
+    "all": [
+      "MVP",
+      "200+ K",
+      "1st round",
+      "40+ WAR",
+      "Cy Young",
+      "No-Hitter"
+    ]
   }
 ]
