@@ -31122,5 +31122,28 @@
       "Cy Young",
       "No-Hitter"
     ]
+  },
+  {
+    "gridNumber": 1351,
+    "id": "2026-12-13",
+    "url": "https://www.sports-reference.com/immaculate-grid/grid-1351",
+    "rows": [
+      "Rangers",
+      "Marlins",
+      "Nationals"
+    ],
+    "cols": [
+      "Orioles",
+      "Giants",
+      "Red Sox"
+    ],
+    "all": [
+      "Rangers",
+      "Marlins",
+      "Nationals",
+      "Orioles",
+      "Giants",
+      "Red Sox"
+    ]
   }
 ]
