@@ -31145,5 +31145,28 @@
       "Giants",
       "Red Sox"
     ]
+  },
+  {
+    "gridNumber": 1352,
+    "id": "2026-12-14",
+    "url": "https://www.sports-reference.com/immaculate-grid/grid-1352",
+    "rows": [
+      "Padres",
+      "Cubs",
+      "Angels"
+    ],
+    "cols": [
+      "Braves",
+      "LF",
+      "RF"
+    ],
+    "all": [
+      "Padres",
+      "Cubs",
+      "Angels",
+      "Braves",
+      "LF",
+      "RF"
+    ]
   }
 ]
