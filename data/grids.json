@@ -31191,5 +31191,28 @@
       "White Sox",
       "20+ W"
     ]
+  },
+  {
+    "gridNumber": 1354,
+    "id": "2026-12-16",
+    "url": "https://www.sports-reference.com/immaculate-grid/grid-1354",
+    "rows": [
+      "Brewers",
+      "Phillies",
+      ".300+ Season"
+    ],
+    "cols": [
+      "Athletics",
+      "Guardians",
+      "30+ SB"
+    ],
+    "all": [
+      "Brewers",
+      "Phillies",
+      ".300+ Season",
+      "Athletics",
+      "Guardians",
+      "30+ SB"
+    ]
   }
 ]
