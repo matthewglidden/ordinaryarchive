@@ -31214,5 +31214,28 @@
       "Guardians",
       "30+ SB"
     ]
+  },
+  {
+    "gridNumber": 1355,
+    "id": "2026-12-17",
+    "url": "https://www.sports-reference.com/immaculate-grid/grid-1355",
+    "rows": [
+      "Mariners",
+      "Reds",
+      "Silver Slugger"
+    ],
+    "cols": [
+      "Mets",
+      "Giants",
+      "P"
+    ],
+    "all": [
+      "Mariners",
+      "Reds",
+      "Silver Slugger",
+      "Mets",
+      "Giants",
+      "P"
+    ]
   }
 ]
