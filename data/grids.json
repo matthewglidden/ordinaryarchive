@@ -31237,5 +31237,28 @@
       "Giants",
       "P"
     ]
+  },
+  {
+    "gridNumber": 1356,
+    "id": "2026-12-18",
+    "url": "https://www.sports-reference.com/immaculate-grid/grid-1356",
+    "rows": [
+      "Pirates",
+      "Cardinals",
+      "All-Star"
+    ],
+    "cols": [
+      "Yankees",
+      "30+ HR",
+      "One Team"
+    ],
+    "all": [
+      "Pirates",
+      "Cardinals",
+      "All-Star",
+      "Yankees",
+      "30+ HR",
+      "One Team"
+    ]
   }
 ]
