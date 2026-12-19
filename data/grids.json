@@ -31260,5 +31260,28 @@
       "30+ HR",
       "One Team"
     ]
+  },
+  {
+    "gridNumber": 1357,
+    "id": "2026-12-19",
+    "url": "https://www.sports-reference.com/immaculate-grid/grid-1357",
+    "rows": [
+      "2K+ H",
+      "CF",
+      "Gold Glove"
+    ],
+    "cols": [
+      "200+ H",
+      "300+ HR",
+      "HOF"
+    ],
+    "all": [
+      "2K+ H",
+      "CF",
+      "Gold Glove",
+      "200+ H",
+      "300+ HR",
+      "HOF"
+    ]
   }
 ]
