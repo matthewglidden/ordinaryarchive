@@ -31283,5 +31283,28 @@
       "300+ HR",
       "HOF"
     ]
+  },
+  {
+    "gridNumber": 1358,
+    "id": "2026-12-20",
+    "url": "https://www.sports-reference.com/immaculate-grid/grid-1358",
+    "rows": [
+      "Twins",
+      "Dodgers",
+      "100+ RBI"
+    ],
+    "cols": [
+      "Orioles",
+      "Red Sox",
+      "100+ R"
+    ],
+    "all": [
+      "Twins",
+      "Dodgers",
+      "100+ RBI",
+      "Orioles",
+      "Red Sox",
+      "100+ R"
+    ]
   }
 ]
