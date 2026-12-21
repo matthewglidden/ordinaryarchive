@@ -31306,5 +31306,28 @@
       "Red Sox",
       "100+ R"
     ]
+  },
+  {
+    "gridNumber": 1359,
+    "id": "2026-12-21",
+    "url": "https://www.sports-reference.com/immaculate-grid/grid-1359",
+    "rows": [
+      "Astros",
+      "White Sox",
+      "30+ SV"
+    ],
+    "cols": [
+      "Padres",
+      "Brewers",
+      "≤3 ERA Season"
+    ],
+    "all": [
+      "Astros",
+      "White Sox",
+      "30+ SV",
+      "Padres",
+      "Brewers",
+      "≤3 ERA Season"
+    ]
   }
 ]
