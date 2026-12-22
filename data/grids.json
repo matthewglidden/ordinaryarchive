@@ -31329,5 +31329,28 @@
       "Brewers",
       "≤3 ERA Season"
     ]
+  },
+  {
+    "gridNumber": 1360,
+    "id": "2026-12-22",
+    "url": "https://www.sports-reference.com/immaculate-grid/grid-1360",
+    "rows": [
+      "Royals",
+      "Cardinals",
+      "OF"
+    ],
+    "cols": [
+      "Blue Jays",
+      "Rays",
+      "1B"
+    ],
+    "all": [
+      "Royals",
+      "Cardinals",
+      "OF",
+      "Blue Jays",
+      "Rays",
+      "1B"
+    ]
   }
 ]
