@@ -31352,5 +31352,28 @@
       "Rays",
       "1B"
     ]
+  },
+  {
+    "gridNumber": 1361,
+    "id": "2026-12-23",
+    "url": "https://www.sports-reference.com/immaculate-grid/grid-1361",
+    "rows": [
+      "Braves",
+      "Cubs",
+      "Born 🌍 (Non-USA)"
+    ],
+    "cols": [
+      "Tigers",
+      "Yankees",
+      "2K+ K"
+    ],
+    "all": [
+      "Braves",
+      "Cubs",
+      "Born 🌍 (Non-USA)",
+      "Tigers",
+      "Yankees",
+      "2K+ K"
+    ]
   }
 ]
