@@ -31375,5 +31375,28 @@
       "Yankees",
       "2K+ K"
     ]
+  },
+  {
+    "gridNumber": 1362,
+    "id": "2026-12-24",
+    "url": "https://www.sports-reference.com/immaculate-grid/grid-1362",
+    "rows": [
+      "Rangers",
+      "Athletics",
+      "6+ WAR"
+    ],
+    "cols": [
+      "Angels",
+      "Mariners",
+      "10+ W"
+    ],
+    "all": [
+      "Rangers",
+      "Athletics",
+      "6+ WAR",
+      "Angels",
+      "Mariners",
+      "10+ W"
+    ]
   }
 ]
