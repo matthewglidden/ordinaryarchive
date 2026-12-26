@@ -31421,5 +31421,28 @@
       "C",
       "3B"
     ]
+  },
+  {
+    "gridNumber": 1364,
+    "id": "2026-12-26",
+    "url": "https://www.sports-reference.com/immaculate-grid/grid-1364",
+    "rows": [
+      "30/30",
+      "ROY",
+      "All-Star"
+    ],
+    "cols": [
+      ".300+ Season",
+      "300+ HR",
+      "40+ WAR"
+    ],
+    "all": [
+      "30/30",
+      "ROY",
+      "All-Star",
+      ".300+ Season",
+      "300+ HR",
+      "40+ WAR"
+    ]
   }
 ]
