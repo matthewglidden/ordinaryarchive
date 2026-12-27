@@ -31444,5 +31444,28 @@
       "300+ HR",
       "40+ WAR"
     ]
+  },
+  {
+    "gridNumber": 1365,
+    "id": "2026-12-27",
+    "url": "https://www.sports-reference.com/immaculate-grid/grid-1365",
+    "rows": [
+      "Red Sox",
+      "Pirates",
+      "Giants"
+    ],
+    "cols": [
+      "D'backs",
+      "Tigers",
+      "Brewers"
+    ],
+    "all": [
+      "Red Sox",
+      "Pirates",
+      "Giants",
+      "D'backs",
+      "Tigers",
+      "Brewers"
+    ]
   }
 ]
