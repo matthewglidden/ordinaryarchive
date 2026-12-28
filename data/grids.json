@@ -31467,5 +31467,28 @@
       "Tigers",
       "Brewers"
     ]
+  },
+  {
+    "gridNumber": 1366,
+    "id": "2026-12-28",
+    "url": "https://www.sports-reference.com/immaculate-grid/grid-1366",
+    "rows": [
+      "Guardians",
+      "Phillies",
+      "2K+ H"
+    ],
+    "cols": [
+      "White Sox",
+      "Orioles",
+      "2B"
+    ],
+    "all": [
+      "Guardians",
+      "Phillies",
+      "2K+ H",
+      "White Sox",
+      "Orioles",
+      "2B"
+    ]
   }
 ]
