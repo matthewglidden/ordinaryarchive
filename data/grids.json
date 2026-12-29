@@ -31490,5 +31490,28 @@
       "Orioles",
       "2B"
     ]
+  },
+  {
+    "gridNumber": 1367,
+    "id": "2026-12-29",
+    "url": "https://www.sports-reference.com/immaculate-grid/grid-1367",
+    "rows": [
+      "Mets",
+      "Dodgers",
+      "Braves"
+    ],
+    "cols": [
+      "Royals",
+      "Rangers",
+      "200+ K"
+    ],
+    "all": [
+      "Mets",
+      "Dodgers",
+      "Braves",
+      "Royals",
+      "Rangers",
+      "200+ K"
+    ]
   }
 ]
