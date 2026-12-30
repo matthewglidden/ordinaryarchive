@@ -31513,5 +31513,28 @@
       "Rangers",
       "200+ K"
     ]
+  },
+  {
+    "gridNumber": 1368,
+    "id": "2026-12-30",
+    "url": "https://www.sports-reference.com/immaculate-grid/grid-1368",
+    "rows": [
+      "Twins",
+      "Cubs",
+      "10+ HR"
+    ],
+    "cols": [
+      "Astros",
+      "Athletics",
+      "CF"
+    ],
+    "all": [
+      "Twins",
+      "Cubs",
+      "10+ HR",
+      "Astros",
+      "Athletics",
+      "CF"
+    ]
   }
 ]
