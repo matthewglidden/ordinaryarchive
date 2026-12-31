@@ -31536,5 +31536,28 @@
       "Athletics",
       "CF"
     ]
+  },
+  {
+    "gridNumber": 1369,
+    "id": "2026-12-31",
+    "url": "https://www.sports-reference.com/immaculate-grid/grid-1369",
+    "rows": [
+      "Cardinals",
+      "Reds",
+      "One Team"
+    ],
+    "cols": [
+      "Nationals",
+      "Red Sox",
+      "HOF"
+    ],
+    "all": [
+      "Cardinals",
+      "Reds",
+      "One Team",
+      "Nationals",
+      "Red Sox",
+      "HOF"
+    ]
   }
 ]
