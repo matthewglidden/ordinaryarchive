@@ -31559,5 +31559,28 @@
       "Red Sox",
       "HOF"
     ]
+  },
+  {
+    "gridNumber": 1370,
+    "id": "2027-01-01",
+    "url": "https://www.sports-reference.com/immaculate-grid/grid-1370",
+    "rows": [
+      "Yankees",
+      "Blue Jays",
+      "Born 🌍 (Non-USA)"
+    ],
+    "cols": [
+      "Orioles",
+      "Rockies",
+      "Silver Slugger"
+    ],
+    "all": [
+      "Yankees",
+      "Blue Jays",
+      "Born 🌍 (Non-USA)",
+      "Orioles",
+      "Rockies",
+      "Silver Slugger"
+    ]
   }
 ]
